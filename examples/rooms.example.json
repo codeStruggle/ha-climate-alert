@@ -1,0 +1,38 @@
+{
+  "format": "climate_alert",
+  "version": 1,
+  "options": {
+    "players": ["media_player.living_room"],
+    "tts_entity": "tts.google_translate_en_com",
+    "tts_language": "en",
+    "message_language": "en",
+    "notify_targets": ["notify.my_phone"]
+  },
+  "settings": {
+    "master": true,
+    "quiet": true,
+    "quiet_start": "20:00:00",
+    "quiet_end": "09:00:00",
+    "repeat_hours": 2.0,
+    "phone_in_quiet": false
+  },
+  "rooms": [
+    {
+      "name": "Bedroom",
+      "temperature_sensor": "sensor.bedroom_temperature",
+      "humidity_sensor": "sensor.bedroom_humidity",
+      "duration": 10,
+      "enabled": true,
+      "temp_low": 17.0,
+      "temp_high": 26.0,
+      "hum_high": 65.0
+    },
+    {
+      "name": "Bathroom",
+      "humidity_sensor": "sensor.bathroom_humidity",
+      "duration": 30,
+      "enabled": true,
+      "hum_high": 75.0
+    }
+  ]
+}

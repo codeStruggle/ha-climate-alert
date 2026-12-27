@@ -1,0 +1,174 @@
+{
+  "title": "温湿度警报",
+  "config": {
+    "step": {
+      "user": {
+        "title": "温湿度警报",
+        "description": "选择播报设备和语言。房间在下一步添加。",
+        "data": {
+          "message_language": "播报语言",
+          "players": "播报设备",
+          "tts_entity": "朗读引擎",
+          "tts_language": "朗读语言代码",
+          "notify_targets": "手机通知"
+        },
+        "data_description": {
+          "message_language": "播报内容和实体名称都用这个语言。",
+          "players": "可以选多个，之后在仪表盘上切换。排在前面的在所选设备离线时先顶上。",
+          "tts_entity": "选了音箱（media_player）时必填；语音助手设备用它自己的声音。",
+          "tts_language": "例如 zh-CN。留空则用引擎的默认语言。",
+          "notify_targets": "免打扰时段内的通知发给谁。默认关闭，要用时在仪表盘上打开。"
+        }
+      }
+    },
+    "error": {
+      "player_required": "请至少选一个播报设备",
+      "tts_required": "选了音箱就需要朗读引擎"
+    },
+    "abort": {
+      "single_instance_allowed": "已经添加过了"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "温湿度警报",
+        "menu_options": {
+          "general": "播报设备和语言",
+          "export": "导出设置",
+          "import": "导入设置",
+          "dashboard": "仪表盘配置"
+        }
+      },
+      "general": {
+        "title": "播报设备和语言",
+        "data": {
+          "message_language": "播报语言",
+          "players": "播报设备",
+          "tts_entity": "朗读引擎",
+          "tts_language": "朗读语言代码",
+          "notify_targets": "手机通知"
+        },
+        "data_description": {
+          "message_language": "播报内容和实体名称都用这个语言。",
+          "players": "可以选多个，之后在仪表盘上切换。排在前面的在所选设备离线时先顶上。",
+          "tts_entity": "选了音箱（media_player）时必填；语音助手设备用它自己的声音。",
+          "tts_language": "例如 zh-CN。留空则用引擎的默认语言。",
+          "notify_targets": "免打扰时段内的通知发给谁。默认关闭，要用时在仪表盘上打开。"
+        }
+      },
+      "export": {
+        "title": "导出设置",
+        "description": "已保存到 {path}。也可以复制下面的内容。",
+        "data": {
+          "text": "内容"
+        }
+      },
+      "dashboard": {
+        "title": "仪表盘配置",
+        "description": "复制下面的内容，在仪表盘里新建一个视图，用“以 YAML 编辑”粘贴进去。",
+        "data": {
+          "text": "YAML"
+        }
+      },
+      "import": {
+        "title": "导入设置",
+        "description": "选择导出的文件，或粘贴内容。同名房间会更新，其他房间会新增。",
+        "data": {
+          "file": "JSON 文件",
+          "text": "内容",
+          "replace": "删除导入内容里没有的房间"
+        }
+      }
+    },
+    "error": {
+      "player_required": "请至少选一个播报设备",
+      "tts_required": "选了音箱就需要朗读引擎",
+      "nothing_to_import": "请选择文件或粘贴内容",
+      "invalid_import": "内容无效：{error}"
+    },
+    "abort": {
+      "not_loaded": "集成还没有启动，请稍后再试",
+      "done": "完成",
+      "imported": "已导入 {rooms} 个房间，删除 {removed} 个。找不到的传感器：{missing}"
+    }
+  },
+  "config_subentries": {
+    "room": {
+      "entry_type": "房间",
+      "initiate_flow": {
+        "user": "添加房间",
+        "reconfigure": "编辑房间"
+      },
+      "step": {
+        "user": {
+          "title": "添加房间",
+          "data": {
+            "name": "名称",
+            "temperature_sensor": "温度传感器",
+            "humidity_sensor": "湿度传感器",
+            "duration": "持续多久才报警",
+            "temp_low": "低温阈值",
+            "temp_high": "高温阈值",
+            "hum_high": "湿度上限"
+          },
+          "data_description": {
+            "duration": "洗澡会让湿度暂时升高，卫生间建议 30 分钟。"
+          }
+        },
+        "reconfigure": {
+          "title": "编辑房间",
+          "data": {
+            "name": "名称",
+            "temperature_sensor": "温度传感器",
+            "humidity_sensor": "湿度传感器",
+            "duration": "持续多久才报警"
+          },
+          "data_description": {
+            "duration": "洗澡会让湿度暂时升高，卫生间建议 30 分钟。"
+          }
+        }
+      },
+      "error": {
+        "name_required": "请填写名称",
+        "name_exists": "已有同名房间",
+        "sensor_required": "请至少选一个传感器",
+        "limits": "低温阈值必须小于高温阈值"
+      },
+      "abort": {
+        "reconfigure_successful": "已保存"
+      }
+    }
+  },
+  "services": {
+    "export_config": {
+      "name": "导出设置",
+      "description": "返回所有房间和设置。"
+    },
+    "import_config": {
+      "name": "导入设置",
+      "description": "读取导出的设置。",
+      "fields": {
+        "data": {
+          "name": "数据",
+          "description": "导出得到的内容。"
+        },
+        "replace": {
+          "name": "删除导入内容里没有的房间",
+          "description": "删除导入内容里没有的房间。"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_player": {
+      "message": "没有可用的播报设备"
+    },
+    "not_loaded": {
+      "message": "温湿度警报还没有启动"
+    },
+    "invalid_import": {
+      "message": "内容无效：{error}"
+    }
+  }
+}

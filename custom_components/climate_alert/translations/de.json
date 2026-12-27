@@ -1,0 +1,174 @@
+{
+  "title": "Klima-Alarm",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Klima-Alarm",
+        "description": "Ansagegeräte und Sprache wählen. Räume kommen im nächsten Schritt.",
+        "data": {
+          "message_language": "Sprache der Ansagen",
+          "players": "Ansagegeräte",
+          "tts_entity": "Sprachausgabe",
+          "tts_language": "Sprachcode der Sprachausgabe",
+          "notify_targets": "Handy-Nachrichten"
+        },
+        "data_description": {
+          "message_language": "Gilt für die Ansagen und die Namen der Entitäten.",
+          "players": "Mehrere möglich; auf dem Dashboard umschaltbar. Ist das gewählte Gerät offline, springt das erste andere ein.",
+          "tts_entity": "Nötig für Lautsprecher (media_player); Sprachassistenten nutzen ihre eigene Stimme.",
+          "tts_language": "Zum Beispiel de. Leer: Standard der Sprachausgabe.",
+          "notify_targets": "Empfänger während der Ruhezeit. Anfangs aus, auf dem Dashboard einschaltbar."
+        }
+      }
+    },
+    "error": {
+      "player_required": "Bitte mindestens ein Ansagegerät wählen",
+      "tts_required": "Lautsprecher brauchen eine Sprachausgabe"
+    },
+    "abort": {
+      "single_instance_allowed": "Bereits eingerichtet"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Klima-Alarm",
+        "menu_options": {
+          "general": "Geräte und Sprache",
+          "export": "Einstellungen exportieren",
+          "import": "Einstellungen importieren",
+          "dashboard": "Dashboard"
+        }
+      },
+      "general": {
+        "title": "Geräte und Sprache",
+        "data": {
+          "message_language": "Sprache der Ansagen",
+          "players": "Ansagegeräte",
+          "tts_entity": "Sprachausgabe",
+          "tts_language": "Sprachcode der Sprachausgabe",
+          "notify_targets": "Handy-Nachrichten"
+        },
+        "data_description": {
+          "message_language": "Gilt für die Ansagen und die Namen der Entitäten.",
+          "players": "Mehrere möglich; auf dem Dashboard umschaltbar. Ist das gewählte Gerät offline, springt das erste andere ein.",
+          "tts_entity": "Nötig für Lautsprecher (media_player); Sprachassistenten nutzen ihre eigene Stimme.",
+          "tts_language": "Zum Beispiel de. Leer: Standard der Sprachausgabe.",
+          "notify_targets": "Empfänger während der Ruhezeit. Anfangs aus, auf dem Dashboard einschaltbar."
+        }
+      },
+      "export": {
+        "title": "Einstellungen exportieren",
+        "description": "Gespeichert unter {path}. Der Inhalt lässt sich auch hier kopieren.",
+        "data": {
+          "text": "Inhalt"
+        }
+      },
+      "dashboard": {
+        "title": "Dashboard",
+        "description": "Inhalt kopieren und in einer neuen Dashboard-Ansicht über „In YAML bearbeiten“ einfügen.",
+        "data": {
+          "text": "YAML"
+        }
+      },
+      "import": {
+        "title": "Einstellungen importieren",
+        "description": "Exportierte Datei wählen oder Inhalt einfügen. Räume mit gleichem Namen werden aktualisiert, andere hinzugefügt.",
+        "data": {
+          "file": "JSON-Datei",
+          "text": "Inhalt",
+          "replace": "Räume entfernen, die nicht im Import stehen"
+        }
+      }
+    },
+    "error": {
+      "player_required": "Bitte mindestens ein Ansagegerät wählen",
+      "tts_required": "Lautsprecher brauchen eine Sprachausgabe",
+      "nothing_to_import": "Bitte Datei wählen oder Inhalt einfügen",
+      "invalid_import": "Ungültiger Inhalt: {error}"
+    },
+    "abort": {
+      "not_loaded": "Die Integration läuft noch nicht",
+      "done": "Fertig",
+      "imported": "{rooms} Räume importiert, {removed} entfernt. Nicht gefundene Sensoren: {missing}"
+    }
+  },
+  "config_subentries": {
+    "room": {
+      "entry_type": "Raum",
+      "initiate_flow": {
+        "user": "Raum hinzufügen",
+        "reconfigure": "Raum bearbeiten"
+      },
+      "step": {
+        "user": {
+          "title": "Raum hinzufügen",
+          "data": {
+            "name": "Name",
+            "temperature_sensor": "Temperatursensor",
+            "humidity_sensor": "Feuchtesensor",
+            "duration": "Alarm erst nach",
+            "temp_low": "Temperatur Minimum",
+            "temp_high": "Temperatur Maximum",
+            "hum_high": "Luftfeuchte Maximum"
+          },
+          "data_description": {
+            "duration": "Duschen erhöht die Feuchte kurzzeitig; für Bäder sind 30 Minuten sinnvoll."
+          }
+        },
+        "reconfigure": {
+          "title": "Raum bearbeiten",
+          "data": {
+            "name": "Name",
+            "temperature_sensor": "Temperatursensor",
+            "humidity_sensor": "Feuchtesensor",
+            "duration": "Alarm erst nach"
+          },
+          "data_description": {
+            "duration": "Duschen erhöht die Feuchte kurzzeitig; für Bäder sind 30 Minuten sinnvoll."
+          }
+        }
+      },
+      "error": {
+        "name_required": "Bitte einen Namen eingeben",
+        "name_exists": "Diesen Raum gibt es schon",
+        "sensor_required": "Bitte mindestens einen Sensor wählen",
+        "limits": "Das Minimum muss unter dem Maximum liegen"
+      },
+      "abort": {
+        "reconfigure_successful": "Gespeichert"
+      }
+    }
+  },
+  "services": {
+    "export_config": {
+      "name": "Einstellungen exportieren",
+      "description": "Gibt alle Räume und Einstellungen zurück."
+    },
+    "import_config": {
+      "name": "Einstellungen importieren",
+      "description": "Liest exportierte Einstellungen ein.",
+      "fields": {
+        "data": {
+          "name": "Daten",
+          "description": "Inhalt des Exports."
+        },
+        "replace": {
+          "name": "Räume entfernen, die nicht im Import stehen",
+          "description": "Räume entfernen, die nicht im Import stehen."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_player": {
+      "message": "Kein Ansagegerät verfügbar"
+    },
+    "not_loaded": {
+      "message": "Klima-Alarm läuft noch nicht"
+    },
+    "invalid_import": {
+      "message": "Ungültiger Inhalt: {error}"
+    }
+  }
+}

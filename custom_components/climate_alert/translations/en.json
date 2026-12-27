@@ -1,0 +1,174 @@
+{
+  "title": "Climate alert",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Climate alert",
+        "description": "Choose devices and language. Rooms are added next.",
+        "data": {
+          "message_language": "Announcement language",
+          "players": "Announcement devices",
+          "tts_entity": "Text-to-speech",
+          "tts_language": "Text-to-speech language code",
+          "notify_targets": "Phone messages"
+        },
+        "data_description": {
+          "message_language": "Used for the messages and the entity names.",
+          "players": "Pick one or more; switch between them on the dashboard. If the chosen one is offline, the first other one takes over.",
+          "tts_entity": "Needed for speakers (media_player); voice assistants use their own voice.",
+          "tts_language": "For example en. Empty: the engine's default.",
+          "notify_targets": "Who gets a message during quiet hours. Off at first; turn it on from the dashboard."
+        }
+      }
+    },
+    "error": {
+      "player_required": "Choose at least one device",
+      "tts_required": "Speakers need text-to-speech"
+    },
+    "abort": {
+      "single_instance_allowed": "Already set up"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Climate alert",
+        "menu_options": {
+          "general": "Devices and language",
+          "export": "Export settings",
+          "import": "Import settings",
+          "dashboard": "Dashboard"
+        }
+      },
+      "general": {
+        "title": "Devices and language",
+        "data": {
+          "message_language": "Announcement language",
+          "players": "Announcement devices",
+          "tts_entity": "Text-to-speech",
+          "tts_language": "Text-to-speech language code",
+          "notify_targets": "Phone messages"
+        },
+        "data_description": {
+          "message_language": "Used for the messages and the entity names.",
+          "players": "Pick one or more; switch between them on the dashboard. If the chosen one is offline, the first other one takes over.",
+          "tts_entity": "Needed for speakers (media_player); voice assistants use their own voice.",
+          "tts_language": "For example en. Empty: the engine's default.",
+          "notify_targets": "Who gets a message during quiet hours. Off at first; turn it on from the dashboard."
+        }
+      },
+      "export": {
+        "title": "Export settings",
+        "description": "Saved to {path}. You can also copy the content below.",
+        "data": {
+          "text": "Content"
+        }
+      },
+      "dashboard": {
+        "title": "Dashboard",
+        "description": "Copy the content and paste it into a new dashboard view with \"Edit in YAML\".",
+        "data": {
+          "text": "YAML"
+        }
+      },
+      "import": {
+        "title": "Import settings",
+        "description": "Choose an exported file or paste its content. Rooms with the same name are updated, others are added.",
+        "data": {
+          "file": "JSON file",
+          "text": "Content",
+          "replace": "Remove rooms that are not in the import"
+        }
+      }
+    },
+    "error": {
+      "player_required": "Choose at least one device",
+      "tts_required": "Speakers need text-to-speech",
+      "nothing_to_import": "Choose a file or paste the content",
+      "invalid_import": "Invalid content: {error}"
+    },
+    "abort": {
+      "not_loaded": "The integration is not running yet",
+      "done": "Done",
+      "imported": "Imported {rooms} rooms, removed {removed}. Sensors not found: {missing}"
+    }
+  },
+  "config_subentries": {
+    "room": {
+      "entry_type": "Room",
+      "initiate_flow": {
+        "user": "Add room",
+        "reconfigure": "Edit room"
+      },
+      "step": {
+        "user": {
+          "title": "Add room",
+          "data": {
+            "name": "Name",
+            "temperature_sensor": "Temperature sensor",
+            "humidity_sensor": "Humidity sensor",
+            "duration": "Alarm only after",
+            "temp_low": "Temperature minimum",
+            "temp_high": "Temperature maximum",
+            "hum_high": "Humidity maximum"
+          },
+          "data_description": {
+            "duration": "Showering raises humidity for a while; 30 minutes works well for bathrooms."
+          }
+        },
+        "reconfigure": {
+          "title": "Edit room",
+          "data": {
+            "name": "Name",
+            "temperature_sensor": "Temperature sensor",
+            "humidity_sensor": "Humidity sensor",
+            "duration": "Alarm only after"
+          },
+          "data_description": {
+            "duration": "Showering raises humidity for a while; 30 minutes works well for bathrooms."
+          }
+        }
+      },
+      "error": {
+        "name_required": "Enter a name",
+        "name_exists": "This room already exists",
+        "sensor_required": "Choose at least one sensor",
+        "limits": "The minimum must be below the maximum"
+      },
+      "abort": {
+        "reconfigure_successful": "Saved"
+      }
+    }
+  },
+  "services": {
+    "export_config": {
+      "name": "Export settings",
+      "description": "Returns all rooms and settings."
+    },
+    "import_config": {
+      "name": "Import settings",
+      "description": "Reads exported settings.",
+      "fields": {
+        "data": {
+          "name": "Data",
+          "description": "Content of the export."
+        },
+        "replace": {
+          "name": "Remove rooms that are not in the import",
+          "description": "Remove rooms that are not in the import."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_player": {
+      "message": "No announcement device is available"
+    },
+    "not_loaded": {
+      "message": "Climate alert is not running yet"
+    },
+    "invalid_import": {
+      "message": "Invalid content: {error}"
+    }
+  }
+}

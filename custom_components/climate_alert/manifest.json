@@ -1,0 +1,14 @@
+{
+  "domain": "climate_alert",
+  "name": "Climate Alert",
+  "codeowners": ["@codeStruggle"],
+  "config_flow": true,
+  "dependencies": ["file_upload"],
+  "documentation": "https://github.com/codeStruggle/ha-climate-alert",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/codeStruggle/ha-climate-alert/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.0.0"
+}
